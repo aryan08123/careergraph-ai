@@ -1,10 +1,11 @@
 import logging
 
-from flask import Flask
+from flask import Flask, jsonify
 from flask_cors import CORS
 
 from app.config import Config
 from app.routes.health import health_bp
+from app.routes.resume import resume_bp
 
 
 def create_app():
@@ -14,5 +15,11 @@ def create_app():
     app.config.from_object(Config)
     CORS(app, resources={r"/api/*": {"origins": Config.FRONTEND_ORIGIN}})
     app.register_blueprint(health_bp, url_prefix="/api")
+    app.register_blueprint(resume_bp, url_prefix="/api")
+
+    @app.errorhandler(413)
+    def file_too_large(_error):
+        return jsonify({"error": "The file is larger than 5 MB."}), 413
+
     return app
 
