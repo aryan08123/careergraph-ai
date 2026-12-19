@@ -27,10 +27,14 @@ def upload(client, data, name="resume.pdf"):
     return client.post("/api/resume/upload", data={"resume": (BytesIO(data), name)})
 
 
-def test_extracts_text(client):
+def test_returns_parsed_resume(client, monkeypatch):
+    monkeypatch.setattr(
+        "app.routes.resume.parse_resume",
+        lambda text, key, model: {"technical_skills": ["Python"]},
+    )
     response = upload(client, make_pdf("Skills: Python, Flask"))
     assert response.status_code == 200
-    assert "Python" in response.get_json()["text"]
+    assert response.get_json()["resume"]["technical_skills"] == ["Python"]
 
 
 def test_rejects_wrong_type(client):
