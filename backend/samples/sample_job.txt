@@ -1,0 +1,18 @@
+Junior Machine Learning Engineer - Northwind Labs
+
+About the role: You will help build and ship ML-powered features for our analytics product.
+
+Requirements:
+- Strong Python programming skills.
+- Experience with Pandas and NumPy for data analysis.
+- Understanding of core machine learning concepts and Scikit-learn.
+- Bachelor's degree in Computer Science or a related field.
+
+Nice to have:
+- Experience with Docker.
+- Knowledge of SQL databases.
+- Exposure to Flask or FastAPI.
+
+Responsibilities:
+- Build and evaluate machine learning models.
+- Write clean, tested code and document it.
