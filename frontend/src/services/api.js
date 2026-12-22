@@ -1,0 +1,28 @@
+async function request(url, options) {
+  let response;
+  try {
+    response = await fetch(url, options);
+  } catch {
+    throw new Error("Cannot reach the server. Is the backend running?");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || "Something went wrong. Please try again.");
+  }
+  return data;
+}
+
+export function uploadResume(file) {
+  const form = new FormData();
+  form.append("resume", file);
+  return request("/api/resume/upload", { method: "POST", body: form });
+}
+
+export function analyzeJob(text) {
+  return request("/api/job/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ job_description: text }),
+  });
+}
+
