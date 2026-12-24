@@ -1,4 +1,4 @@
-from app.services.skill_taxonomy import mentions_skill, normalize_skill
+from app.services.skill_taxonomy import IMPLIED_BY, mentions_skill, normalize_skill
 
 SKILL_FIELDS = ["technical_skills", "programming_languages", "frameworks", "tools"]
 
@@ -41,4 +41,17 @@ def find_skill_evidence(skill: str, resume: dict) -> dict:
 
     level = "applied" if applied else ("listed" if evidence else "none")
     return {"level": level, "evidence": evidence}
+
+
+def find_implied_evidence(skill: str, resume: dict) -> dict | None:
+    """Check whether the resume shows a skill that implies the requested one."""
+    fallback = None
+    for implier in IMPLIED_BY.get(skill, []):
+        found = find_skill_evidence(implier, resume)
+        result = {"implied_by": implier, "level": found["level"], "evidence": found["evidence"]}
+        if found["level"] == "applied":
+            return result
+        if found["level"] == "listed" and fallback is None:
+            fallback = result
+    return fallback
 

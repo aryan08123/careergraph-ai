@@ -4,3 +4,4 @@ python-dotenv
 pytest
 pymupdf
 google-genai
+sentence-transformers

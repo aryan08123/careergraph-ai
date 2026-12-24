@@ -53,3 +53,19 @@ def mentions_skill(skill: str, text: str) -> bool:
     if not info.get("text_match", True):
         return False
     return any(is_written_in(name, text) for name in [skill, *info["aliases"]])
+
+
+# A skill that is implied by having used another one: SQL is implied by MySQL.
+IMPLIED_BY = {
+    "SQL": ["MySQL", "PostgreSQL", "SQLite"],
+    "NoSQL": ["MongoDB", "Redis"],
+    "Machine Learning": ["Scikit-learn", "TensorFlow", "PyTorch", "Keras"],
+    "Deep Learning": ["TensorFlow", "PyTorch", "Keras"],
+    "NLP": ["NLTK", "spaCy", "Hugging Face"],
+    "Computer Vision": ["OpenCV"],
+    "Git": ["GitHub"],
+    "Data Analysis": ["Pandas"],
+    "Data Visualization": ["Matplotlib", "Seaborn"],
+    "LLM": ["LangChain"],
+}
+
