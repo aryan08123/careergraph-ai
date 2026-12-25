@@ -1,0 +1,33 @@
+{
+  "resume": {
+    "name": "Sample Candidate",
+    "education": [{"degree": "B.Tech, Computer Science and Engineering", "institution": "Sample University", "year": "2026"}],
+    "technical_skills": ["Machine Learning", "Pandas"],
+    "programming_languages": ["Python", "SQL"],
+    "frameworks": ["Flask"],
+    "tools": ["Git"],
+    "projects": [
+      {"name": "Resume Classifier", "description": "Built a text classifier using TF-IDF and logistic regression to predict job roles from resumes.", "technologies": ["Python", "Scikit-learn"]},
+      {"name": "Campus Portal", "description": "Developed a lost and found web portal with Flask and MySQL.", "technologies": ["Flask", "MySQL", "HTML"]}
+    ],
+    "experience": [],
+    "certifications": [],
+    "achievements": []
+  },
+  "job": {
+    "job_title": "Junior Machine Learning Engineer",
+    "company": "Northwind Labs",
+    "requirements": [
+      {"name": "Python", "category": "mandatory", "kind": "skill", "quote": "Strong Python programming skills."},
+      {"name": "Pandas", "category": "mandatory", "kind": "skill", "quote": "Experience with Pandas and NumPy for data analysis."},
+      {"name": "NumPy", "category": "mandatory", "kind": "skill", "quote": "Experience with Pandas and NumPy for data analysis."},
+      {"name": "Scikit-learn", "category": "mandatory", "kind": "skill", "quote": "Understanding of core machine learning concepts and Scikit-learn."},
+      {"name": "Bachelor's degree in Computer Science or a related field", "category": "mandatory", "kind": "education", "quote": "Bachelor's degree in Computer Science or a related field."},
+      {"name": "Docker", "category": "preferred", "kind": "skill", "quote": "Experience with Docker."},
+      {"name": "Flask", "category": "preferred", "kind": "skill", "quote": "Exposure to Flask or FastAPI."}
+    ],
+    "responsibilities": [],
+    "keywords": []
+  }
+}
+
