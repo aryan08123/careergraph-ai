@@ -8,7 +8,7 @@ const BADGES = {
   optional: "bg-slate-800 text-slate-300",
 };
 
-export default function JobCard() {
+export default function JobCard({ onParsed }) {
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -21,9 +21,11 @@ export default function JobCard() {
     setLoading(true);
     setError("");
     setJob(null);
+    onParsed(null);
     try {
       const data = await analyzeJob(text);
       setJob(data.job);
+      onParsed(data.job);
     } catch (err) {
       setError(err.message);
     } finally {

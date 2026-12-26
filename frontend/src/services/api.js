@@ -26,3 +26,10 @@ export function analyzeJob(text) {
   });
 }
 
+export function analyzeMatch(resume, job) {
+  return request("/api/match/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ resume, job }),
+  });
+}

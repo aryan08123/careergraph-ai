@@ -5,7 +5,7 @@ import { uploadResume } from "../services/api";
 const SKILL_FIELDS = ["technical_skills", "programming_languages", "frameworks", "tools"];
 const MAX_SIZE = 5 * 1024 * 1024;
 
-export default function ResumeCard() {
+export default function ResumeCard({ onParsed }) {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -20,9 +20,11 @@ export default function ResumeCard() {
     setLoading(true);
     setError("");
     setResume(null);
+    onParsed(null);
     try {
       const data = await uploadResume(file);
       setResume(data.resume);
+      onParsed(data.resume);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -106,4 +108,3 @@ export default function ResumeCard() {
     </section>
   );
 }
-
