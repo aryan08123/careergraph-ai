@@ -1,0 +1,40 @@
+{
+  "answerable": [
+    {"query": "learn Python programming basics", "relevant": ["python-official-tutorial", "kaggle-python"]},
+    {"query": "write SQL queries to analyse a database", "relevant": ["kaggle-intro-sql", "sqlbolt"]},
+    {"query": "containerize an application", "relevant": ["docker-get-started"]},
+    {"query": "version control with branches and commits", "relevant": ["git-pro-book", "github-hello-world"]},
+    {"query": "build REST endpoints in Python", "relevant": ["flask-quickstart", "fastapi-tutorial", "rest-api-tutorial"]},
+    {"query": "build user interfaces with components", "relevant": ["react-learn"]},
+    {"query": "clean and analyse tabular data in Python", "relevant": ["pandas-10-minutes", "kaggle-pandas", "kaggle-data-cleaning"]},
+    {"query": "work with numerical arrays and matrices", "relevant": ["numpy-absolute-beginners"]},
+    {"query": "train classification models", "relevant": ["sklearn-getting-started", "kaggle-intro-ml", "sklearn-user-guide"]},
+    {"query": "introduction to machine learning concepts", "relevant": ["google-ml-crash-course", "kaggle-intro-ml"]},
+    {"query": "neural networks with PyTorch", "relevant": ["pytorch-basics"]},
+    {"query": "deep learning for beginners", "relevant": ["tensorflow-quickstart", "pytorch-basics"]},
+    {"query": "orchestrate containers at scale", "relevant": ["k8s-basics"]},
+    {"query": "write automated tests for Python code", "relevant": ["pytest-getting-started"]},
+    {"query": "run automatic builds on every commit", "relevant": ["github-actions-quickstart"]},
+    {"query": "text processing with transformers", "relevant": ["hf-nlp-course"]},
+    {"query": "plot charts and graphs", "relevant": ["matplotlib-tutorials", "kaggle-data-viz"]},
+    {"query": "probability and statistics fundamentals", "relevant": ["khan-statistics"]},
+    {"query": "arrays, trees, sorting and graphs", "relevant": ["visualgo"]},
+    {"query": "relational database administration", "relevant": ["postgres-tutorial"]},
+    {"query": "document database for JSON-like data", "relevant": ["mongodb-getting-started"]},
+    {"query": "command line basics", "relevant": ["linux-journey"]},
+    {"query": "deploy on the Amazon cloud", "relevant": ["aws-getting-started"]},
+    {"query": "style a web page", "relevant": ["mdn-css", "tailwind-docs"]},
+    {"query": "typed JavaScript", "relevant": ["typescript-handbook"]},
+    {"query": "retrieval augmented generation pipeline", "relevant": ["langchain-rag-tutorial"]},
+    {"query": "sentence embeddings for semantic search", "relevant": ["sbert-docs", "faiss-getting-started"]},
+    {"query": "write good prompts for language models", "relevant": ["prompting-guide"]},
+    {"query": "object oriented programming with classes", "relevant": ["python-oop-classes"]}
+  ],
+  "unanswerable": [
+    "baking sourdough bread",
+    "history of the Roman Empire",
+    "learn to play the guitar",
+    "marathon training plan"
+  ]
+}
+

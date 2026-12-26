@@ -5,3 +5,4 @@ pytest
 pymupdf
 google-genai
 sentence-transformers
+faiss-cpu
