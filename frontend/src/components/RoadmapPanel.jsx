@@ -21,11 +21,11 @@ function weekLabel(task) {
     : `Weeks ${task.start_week}–${task.end_week}`;
 }
 
-export default function RoadmapPanel({ resume, job }) {
+export default function RoadmapPanel({ resume, job , roadmap, setRoadmap}) {
   const [hours, setHours] = useState("8");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [roadmap, setRoadmap] = useState(null);
+  
 
   async function handleSubmit(event) {
     event.preventDefault();

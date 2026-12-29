@@ -24,10 +24,10 @@ const FOCUS_TEXT = {
 
 const card = "rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl";
 
-export default function InterviewPanel({ resume, job }) {
+export default function InterviewPanel({ resume, job, interview, setInterview }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [interview, setInterview] = useState(null);
+
 
   async function handleGenerate() {
     setLoading(true);

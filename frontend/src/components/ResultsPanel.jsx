@@ -11,7 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import EvidenceMatrix from "./EvidenceMatrix";
-import SkillGaps from "./SkillGaps";
+
 
 const COUNT_TILES = [
   { key: "demonstrated", label: "Demonstrated", style: "text-emerald-300" },
@@ -22,7 +22,7 @@ const COUNT_TILES = [
 const card = "rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl";
 
 export default function ResultsPanel({ match }) {
-  const { summary, breakdown, matrix, gaps, method } = match;
+  const { summary, breakdown, matrix, method } = match;
   const chartData = [{ name: "Requirements", ...summary.counts }];
 
   return (
@@ -128,7 +128,7 @@ export default function ResultsPanel({ match }) {
       </div>
 
       <EvidenceMatrix rows={matrix} />
-      <SkillGaps gaps={gaps} />
+      
     </div>
   );
 }

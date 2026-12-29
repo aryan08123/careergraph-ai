@@ -5,11 +5,11 @@ import { uploadResume } from "../services/api";
 const SKILL_FIELDS = ["technical_skills", "programming_languages", "frameworks", "tools"];
 const MAX_SIZE = 5 * 1024 * 1024;
 
-export default function ResumeCard({ onParsed }) {
+export default function ResumeCard({ onParsed, initial = null }) {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [resume, setResume] = useState(null);
+  const [resume, setResume] = useState(initial);
 
   async function handleSubmit(event) {
     event.preventDefault();

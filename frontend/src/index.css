@@ -1,5 +1,48 @@
 @import "tailwindcss";
 
-body {
-  margin: 0;
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Re-tints the default slate scale into a deeper ink navy, so every existing component updates */
+  --color-slate-50: #f4f7fb;
+  --color-slate-100: #e8edf6;
+  --color-slate-200: #cfd8e8;
+  --color-slate-300: #b0bdd3;
+  --color-slate-400: #8d9cb8;
+  --color-slate-500: #7686a4;
+  --color-slate-600: #4a5a78;
+  --color-slate-700: #26334d;
+  --color-slate-800: #162036;
+  --color-slate-900: #0d1526;
+  --color-slate-950: #070b15;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: #070b15;
+    background-image:
+      radial-gradient(60rem 28rem at 85% -10%, rgb(20 184 166 / 0.1), transparent 60%),
+      radial-gradient(50rem 30rem at -10% 110%, rgb(99 102 241 / 0.08), transparent 60%);
+    background-attachment: fixed;
+    color: #e8edf6;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: 2px;
+  }
 }

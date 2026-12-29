@@ -8,11 +8,11 @@ const BADGES = {
   optional: "bg-slate-800 text-slate-300",
 };
 
-export default function JobCard({ onParsed }) {
+export default function JobCard({ onParsed , initial = null}) {
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [job, setJob] = useState(null);
+  const [job, setJob] = useState(initial);
 
   async function handleSubmit(event) {
     event.preventDefault();
