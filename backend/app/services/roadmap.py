@@ -51,6 +51,12 @@ def select_gaps(match: dict, kb_index) -> tuple[list[dict], list[dict]]:
         })
     gaps.sort(key=lambda gap: PRIORITY_ORDER[gap["priority"]])  # stable: keeps the job's own order
 
+    demonstrated = {
+        normalize_skill(row["requirement"]) or row["requirement"]
+        for row in match["matrix"]
+        if row["status"] == "demonstrated"
+    }
+
     learnable, skipped, seen = [], [], set()
     for gap in gaps:
         canonical = normalize_skill(gap["name"])
@@ -64,7 +70,7 @@ def select_gaps(match: dict, kb_index) -> tuple[list[dict], list[dict]]:
             skipped.append({"requirement": gap["name"], "reason": f"Beyond the {MAX_GAPS} highest-priority gaps."})
         else:
             seen.add(gap["key"].lower())
-            gap["resources"] = retrieve_for_gap(gap["name"], canonical, kb_index)
+            gap["resources"] = retrieve_for_gap(gap["name"], canonical, kb_index, skip_skills=demonstrated)
             learnable.append(gap)
     return learnable, skipped
 

@@ -166,4 +166,9 @@ def test_route_returns_roadmap(client, monkeypatch):
     assert response.status_code == 200
     assert response.get_json() == {"roadmap": {"tasks": []}}
 
-    
+def test_semantic_fill_skips_skills_the_candidate_already_has():
+    everything = retrieve_for_gap("Docker", "Docker", KB, k=5, min_score=-1.0)
+    assert "k8s-guide" in [r["id"] for r in everything]
+
+    filtered = retrieve_for_gap("Docker", "Docker", KB, k=5, min_score=-1.0, skip_skills={"Kubernetes"})
+    assert "k8s-guide" not in [r["id"] for r in filtered]   

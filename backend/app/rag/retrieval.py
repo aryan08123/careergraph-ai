@@ -9,9 +9,15 @@ def public_resource(item: dict, retrieved_by: str, score: float | None = None) -
 
 
 def retrieve_for_gap(
-    name: str, canonical: str | None, index: ResourceIndex, k: int = 3, min_score: float = DEFAULT_MIN_SCORE
+    name: str,
+    canonical: str | None,
+    index: ResourceIndex,
+    k: int = 3,
+    min_score: float = DEFAULT_MIN_SCORE,
+    skip_skills: set[str] | None = None,
 ) -> list[dict]:
     """Resources tagged with the exact skill come first (easiest first), then semantic matches."""
+    skip_skills = skip_skills or set()
     found, seen = [], set()
 
     if canonical:
@@ -21,9 +27,8 @@ def retrieve_for_gap(
             seen.add(resource["id"])
 
     for resource in index.search(f"Learn {canonical or name}", k=k + 2, min_score=min_score):
-        if resource["id"] not in seen:
+        if resource["id"] not in seen and resource["skill"] not in skip_skills:
             found.append(public_resource(resource, "semantic", resource["score"]))
             seen.add(resource["id"])
 
     return found[:k]
-
