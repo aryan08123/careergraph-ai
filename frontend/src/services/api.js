@@ -33,3 +33,20 @@ export function analyzeMatch(resume, job) {
     body: JSON.stringify({ resume, job }),
   });
 }
+
+export function generateRoadmap(resume, job, hoursPerWeek) {
+  return request("/api/roadmap/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ resume, job, hours_per_week: hoursPerWeek }),
+  });
+}
+
+export function generateInterview(resume, job) {
+  return request("/api/interview/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ resume, job }),
+  });
+}
+
