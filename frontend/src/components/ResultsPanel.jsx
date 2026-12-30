@@ -1,7 +1,6 @@
 import {
   Bar,
   BarChart,
-  Legend,
   PolarAngleAxis,
   RadialBar,
   RadialBarChart,
@@ -11,7 +10,6 @@ import {
   YAxis,
 } from "recharts";
 import EvidenceMatrix from "./EvidenceMatrix";
-
 
 const COUNT_TILES = [
   { key: "demonstrated", label: "Demonstrated", style: "text-emerald-300" },
@@ -24,9 +22,10 @@ const card = "rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl";
 export default function ResultsPanel({ match }) {
   const { summary, breakdown, matrix, method } = match;
   const chartData = [{ name: "Requirements", ...summary.counts }];
+  const totalRequirements = Object.values(summary.counts).reduce((sum, count) => sum + count, 0);
 
   return (
-    <div className="mt-8 space-y-6">
+    <div className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-3">
         <section className={card}>
           <h2 className="text-lg font-semibold">Compatibility score</h2>
@@ -63,19 +62,32 @@ export default function ResultsPanel({ match }) {
               </div>
             ))}
           </div>
-          <div className="mt-4 h-32" aria-label="Chart of requirement statuses">
+          <div className="mt-4 h-24" aria-label="Chart of requirement statuses">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart layout="vertical" data={chartData} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-                <XAxis type="number" hide />
+                <XAxis type="number" hide domain={[0, totalRequirements]} />
                 <YAxis type="category" dataKey="name" hide />
                 <Tooltip cursor={false} contentStyle={{ background: "#0f172a", border: "1px solid #334155" }} />
-                <Legend />
                 <Bar dataKey="demonstrated" name="Demonstrated" stackId="a" fill="#10b981" />
                 <Bar dataKey="partial" name="Partial" stackId="a" fill="#f59e0b" />
                 <Bar dataKey="not_demonstrated" name="Not demonstrated" stackId="a" fill="#f87171" />
               </BarChart>
             </ResponsiveContainer>
           </div>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-400">
+            <li className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
+              Demonstrated
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
+              Partial
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-sm bg-red-400" />
+              Not demonstrated
+            </li>
+          </ul>
         </section>
       </div>
 
@@ -83,20 +95,22 @@ export default function ResultsPanel({ match }) {
         <section className={card}>
           <h2 className="text-lg font-semibold">Breakdown by importance</h2>
           <div className="mt-4 space-y-4">
-            {Object.entries(breakdown).map(([category, part]) => (
-              <div key={category}>
-                <div className="flex justify-between text-sm">
-                  <span className="capitalize">{category}</span>
-                  <span>{part.percent === null ? "None in this job" : `${part.percent}%`}</span>
+            {Object.entries(breakdown)
+              .filter(([, part]) => part.total > 0)
+              .map(([category, part]) => (
+                <div key={category}>
+                  <div className="flex justify-between text-sm">
+                    <span className="capitalize">{category}</span>
+                    <span>{part.percent}%</span>
+                  </div>
+                  <div className="mt-1 h-2 rounded-full bg-slate-800">
+                    <div className="h-2 rounded-full bg-teal-500" style={{ width: `${part.percent}%` }} />
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {part.earned} of {part.total} weighted points
+                  </p>
                 </div>
-                <div className="mt-1 h-2 rounded-full bg-slate-800">
-                  <div className="h-2 rounded-full bg-teal-500" style={{ width: `${part.percent ?? 0}%` }} />
-                </div>
-                <p className="mt-1 text-xs text-slate-500">
-                  {part.earned} of {part.total} weighted points
-                </p>
-              </div>
-            ))}
+              ))}
           </div>
         </section>
 
@@ -128,8 +142,6 @@ export default function ResultsPanel({ match }) {
       </div>
 
       <EvidenceMatrix rows={matrix} />
-      
     </div>
   );
 }
-

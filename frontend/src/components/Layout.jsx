@@ -152,7 +152,7 @@ export default function Layout() {
       )}
 
       <main className="lg:pl-64">
-        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:py-10">
+        <div className="mx-auto max-w-[90rem] px-5 py-8 sm:px-8 lg:py-10">
           <Outlet />
         </div>
       </main>

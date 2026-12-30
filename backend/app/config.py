@@ -12,5 +12,6 @@ class Config:
     GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # reject uploads over 5 MB
-
-    
+    DATABASE_URL = os.getenv(
+        "DATABASE_URL", f"sqlite:///{(ROOT_DIR / 'data' / 'careergraph.db').as_posix()}"
+    )
