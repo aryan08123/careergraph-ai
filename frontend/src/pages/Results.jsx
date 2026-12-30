@@ -2,10 +2,11 @@ import { Link } from "react-router";
 import EmptyState from "../components/EmptyState";
 import PageHeader from "../components/PageHeader";
 import ResultsPanel from "../components/ResultsPanel";
+import SaveBar from "../components/SaveBar";
 import { useAnalysis } from "../hooks/useAnalysis";
 
 export default function Results() {
-  const { job, match } = useAnalysis();
+  const { jobTitle, match } = useAnalysis();
 
   if (!match) {
     return (
@@ -20,11 +21,14 @@ export default function Results() {
     <>
       <PageHeader
         title="Match results"
-        description={`How well this resume demonstrates the requirements of: ${job?.job_title ?? "the target role"}`}
+        description={`How well this resume demonstrates the requirements of: ${jobTitle ?? "the target role"}`}
       >
-        <Link to="/gaps" className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-800">
-          See skill gaps
-        </Link>
+        <div className="flex flex-wrap items-start gap-3">
+          <SaveBar />
+          <Link to="/gaps" className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-800">
+            See skill gaps
+          </Link>
+        </div>
       </PageHeader>
       <ResultsPanel match={match} />
     </>

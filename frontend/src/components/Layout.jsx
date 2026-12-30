@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet } from "react-router";
 import {
   FilePlus2,
   Gauge,
+  History as HistoryIcon,
   LayoutDashboard,
   Menu,
   MessageSquare,
@@ -23,8 +24,9 @@ const NAV = [
   { to: "/analyze", label: "New analysis", icon: FilePlus2, needs: null },
   { to: "/results", label: "Match results", icon: Gauge, needs: "match" },
   { to: "/gaps", label: "Skill gaps", icon: Target, needs: "match" },
-  { to: "/roadmap", label: "Roadmap", icon: RouteIcon, needs: "inputs" },
-  { to: "/interview", label: "Interview prep", icon: MessageSquare, needs: "inputs" },
+  { to: "/roadmap", label: "Roadmap", icon: RouteIcon, needs: "roadmap" },
+  { to: "/interview", label: "Interview prep", icon: MessageSquare, needs: "interview" },
+  { to: "/history", label: "History", icon: HistoryIcon, needs: null },
 ];
 
 function Brand() {
@@ -41,8 +43,13 @@ function Brand() {
 }
 
 function SidebarContent({ status, onNavigate }) {
-  const { resume, job, match } = useAnalysis();
-  const available = { match: Boolean(match), inputs: Boolean(resume && job) };
+  const { resume, job, match, roadmap, interview } = useAnalysis();
+  const hasInputs = Boolean(resume && job);
+  const available = {
+    match: Boolean(match),
+    roadmap: hasInputs || Boolean(roadmap),
+    interview: hasInputs || Boolean(interview),
+  };
   const { dot, label } = STATUS[status];
 
   return (
@@ -159,4 +166,3 @@ export default function Layout() {
     </div>
   );
 }
-

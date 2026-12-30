@@ -62,8 +62,8 @@ function ExampleCard() {
 }
 
 export default function Home() {
-  const { resume, job, match } = useAnalysis();
-  const hasInputs = Boolean(resume && job);
+  const { resume, job, match, jobTitle } = useAnalysis();
+  const hasCurrent = Boolean((resume && job) || match);
 
   return (
     <div className="space-y-16">
@@ -100,10 +100,10 @@ export default function Home() {
         <ExampleCard />
       </section>
 
-      {hasInputs && (
+      {hasCurrent && (
         <section className="rounded-2xl border border-teal-900 bg-teal-950/30 p-6">
           <p className="text-xs uppercase tracking-wider text-teal-300">Current analysis</p>
-          <h2 className="mt-1 font-display text-2xl font-bold">{job.job_title ?? "Untitled role"}</h2>
+          <h2 className="mt-1 font-display text-2xl font-bold">{jobTitle ?? "Untitled role"}</h2>
           {match ? (
             <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
               <span className="font-display text-4xl font-bold">{match.summary.score}%</span>

@@ -21,7 +21,7 @@ function weekLabel(task) {
     : `Weeks ${task.start_week}–${task.end_week}`;
 }
 
-export default function RoadmapPanel({ resume, job , roadmap, setRoadmap}) {
+export default function RoadmapPanel({ resume, job , roadmap, setRoadmap,canGenerate = true}) {
   const [hours, setHours] = useState("8");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -75,13 +75,20 @@ export default function RoadmapPanel({ resume, job , roadmap, setRoadmap}) {
           </div>
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || !canGenerate}
             className="flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-teal-400 disabled:opacity-60"
           >
             {loading && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
             {loading ? "Building roadmap..." : "Generate roadmap"}
           </button>
-        </form>
+          </form>
+        {!canGenerate && (
+          <p className="mt-3 text-xs text-slate-400">
+            This analysis was opened from history. Add a resume and a job on the New analysis page to
+            generate a new roadmap.
+          </p>
+        )}
+              
         {loading && <p className="mt-3 text-xs text-slate-500">This can take up to a minute.</p>}
         {error && (
           <p role="alert" className="mt-4 rounded-lg bg-red-950 p-3 text-sm text-red-200">

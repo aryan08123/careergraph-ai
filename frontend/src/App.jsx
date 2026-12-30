@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import AnalysisProvider from "./context/AnalysisProvider";
 import Analyze from "./pages/Analyze";
 import Gaps from "./pages/Gaps";
+import History from "./pages/History";
 import Home from "./pages/Home";
 import Interview from "./pages/Interview";
 import Results from "./pages/Results";
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="gaps" element={<Gaps />} />
           <Route path="roadmap" element={<Roadmap />} />
           <Route path="interview" element={<Interview />} />
+          <Route path="history" element={<History />} />
           <Route
             path="*"
             element={<EmptyState title="Page not found" text="That page does not exist." to="/" cta="Go to the overview" />}

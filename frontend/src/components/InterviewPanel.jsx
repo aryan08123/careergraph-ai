@@ -24,7 +24,7 @@ const FOCUS_TEXT = {
 
 const card = "rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl";
 
-export default function InterviewPanel({ resume, job, interview, setInterview }) {
+export default function InterviewPanel({ resume, job, interview, setInterview , canGenerate = true}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -55,12 +55,18 @@ export default function InterviewPanel({ resume, job, interview, setInterview })
         </p>
         <button
           onClick={handleGenerate}
-          disabled={loading}
+          disabled={loading || !canGenerate}
           className="mt-4 flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-teal-400 disabled:opacity-60"
         >
           {loading && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
           {loading ? "Writing questions..." : "Generate practice questions"}
         </button>
+         {!canGenerate && (
+          <p className="mt-3 text-xs text-slate-400">
+            This analysis was opened from history. Add a resume and a job on the New analysis page to
+            generate new questions.
+          </p>
+        )}
         {loading && <p className="mt-3 text-xs text-slate-500">This can take up to a minute.</p>}
         {error && (
           <p role="alert" className="mt-4 rounded-lg bg-red-950 p-3 text-sm text-red-200">

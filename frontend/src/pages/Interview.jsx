@@ -1,12 +1,14 @@
 import EmptyState from "../components/EmptyState";
 import InterviewPanel from "../components/InterviewPanel";
 import PageHeader from "../components/PageHeader";
+import SaveBar from "../components/SaveBar";
 import { useAnalysis } from "../hooks/useAnalysis";
 
 export default function Interview() {
   const { resume, job, interview, setInterview } = useAnalysis();
+  const canGenerate = Boolean(resume && job);
 
-  if (!resume || !job) {
+  if (!canGenerate && !interview) {
     return (
       <EmptyState
         title="Interview prep needs a resume and a job"
@@ -17,8 +19,17 @@ export default function Interview() {
 
   return (
     <>
-      <PageHeader title="Interview preparation" description="Practice questions grounded in the job and your resume." />
-      <InterviewPanel resume={resume} job={job} interview={interview} setInterview={setInterview} />
+      <PageHeader title="Interview preparation" description="Practice questions grounded in the job and your resume.">
+        <SaveBar />
+      </PageHeader>
+      <InterviewPanel
+        resume={resume}
+        job={job}
+        interview={interview}
+        setInterview={setInterview}
+        canGenerate={canGenerate}
+      />
     </>
   );
 }
+
