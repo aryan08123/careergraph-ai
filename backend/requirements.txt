@@ -7,3 +7,4 @@ google-genai
 sentence-transformers
 faiss-cpu
 sqlalchemy
+waitress
