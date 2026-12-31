@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const STATUS = {
   demonstrated: { label: "Demonstrated", style: "bg-emerald-950 text-emerald-200" },
   partial: { label: "Partial", style: "bg-amber-950 text-amber-200" },
@@ -12,16 +14,45 @@ const MATCH_LABELS = {
   none: "",
 };
 
+const FILTERS = [{ key: "all", label: "All" }, ...Object.entries(STATUS).map(([key, { label }]) => ({ key, label }))];
+
 export default function EvidenceMatrix({ rows }) {
+  const [filter, setFilter] = useState("all");
+
+  const countFor = (key) => (key === "all" ? rows.length : rows.filter((row) => row.status === key).length);
+  const visible = filter === "all" ? rows : rows.filter((row) => row.status === filter);
+
   return (
     <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
-      <h2 className="text-lg font-semibold">Evidence matrix</h2>
-      <p className="mt-1 text-sm text-slate-400">
-        Every requirement, with the exact resume evidence behind its status.
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 className="text-lg font-semibold">Evidence matrix</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            Every requirement, with the exact resume evidence behind its status.
+          </p>
+        </div>
+        <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
+          {FILTERS.map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={filter === key}
+              onClick={() => setFilter(key)}
+              className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                filter === key
+                  ? "border-teal-400 bg-teal-950 text-teal-200"
+                  : "border-slate-700 text-slate-400 hover:bg-slate-800"
+              }`}
+            >
+              {label} ({countFor(key)})
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[800px] text-left text-sm">
+          <caption className="sr-only">Job requirements with the resume evidence for each</caption>
           <thead className="border-b border-slate-700 text-slate-400">
             <tr>
               <th scope="col" className="py-2 pr-4 font-medium">Requirement</th>
@@ -31,7 +62,7 @@ export default function EvidenceMatrix({ rows }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((row, index) => {
+            {visible.map((row, index) => {
               const evidence = row.evidence[0];
               const status = STATUS[row.status];
               return (
@@ -64,8 +95,8 @@ export default function EvidenceMatrix({ rows }) {
             })}
           </tbody>
         </table>
+        {visible.length === 0 && <p className="py-6 text-center text-sm text-slate-500">No requirements in this group.</p>}
       </div>
     </section>
   );
 }
-

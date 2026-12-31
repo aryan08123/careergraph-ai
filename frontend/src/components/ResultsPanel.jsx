@@ -22,32 +22,41 @@ const card = "rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl";
 export default function ResultsPanel({ match }) {
   const { summary, breakdown, matrix, method } = match;
   const chartData = [{ name: "Requirements", ...summary.counts }];
-  const totalRequirements = Object.values(summary.counts).reduce((sum, count) => sum + count, 0);
+  const total = Object.values(summary.counts).reduce((sum, count) => sum + count, 0);
 
   return (
     <div className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-3">
-        <section className={card}>
+        <section className="rounded-2xl border border-teal-900/60 bg-gradient-to-b from-slate-900 to-slate-950 p-6 shadow-xl">
           <h2 className="text-lg font-semibold">Compatibility score</h2>
-          <div className="relative h-52">
+          <div className="relative mx-auto h-56 max-w-[16rem]">
             <ResponsiveContainer width="100%" height="100%">
               <RadialBarChart
                 data={[{ value: summary.score }]}
-                innerRadius="75%"
+                innerRadius="78%"
                 outerRadius="100%"
                 startAngle={210}
                 endAngle={-30}
               >
+                <defs>
+                  <linearGradient id="scoreGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#2dd4bf" />
+                    <stop offset="100%" stopColor="#38bdf8" />
+                  </linearGradient>
+                </defs>
                 <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
-                <RadialBar dataKey="value" cornerRadius={10} fill="#14b8a6" background={{ fill: "#1e293b" }} />
+                <RadialBar dataKey="value" cornerRadius={12} fill="url(#scoreGradient)" background={{ fill: "#162036" }} />
               </RadialBarChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-4xl font-semibold">{summary.score}%</span>
-              <span className="text-xs text-slate-400">of weighted requirements</span>
+              <span className="font-display text-5xl font-extrabold">{summary.score}%</span>
+              <span className="text-xs text-slate-400">weighted score</span>
             </div>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-center text-sm text-slate-300">
+            {summary.counts.demonstrated} of {total} requirements fully demonstrated
+          </p>
+          <p className="mt-3 text-center text-xs text-slate-500">
             Advisory only. This is not an ATS score or a prediction of hiring decisions.
           </p>
         </section>
@@ -57,7 +66,7 @@ export default function ResultsPanel({ match }) {
           <div className="mt-4 grid grid-cols-3 gap-3 text-center">
             {COUNT_TILES.map(({ key, label, style }) => (
               <div key={key} className="rounded-lg bg-slate-800 p-3">
-                <p className={`text-2xl font-semibold ${style}`}>{summary.counts[key]}</p>
+                <p className={`font-display text-3xl font-bold ${style}`}>{summary.counts[key]}</p>
                 <p className="text-xs text-slate-400">{label}</p>
               </div>
             ))}
@@ -65,9 +74,9 @@ export default function ResultsPanel({ match }) {
           <div className="mt-4 h-24" aria-label="Chart of requirement statuses">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart layout="vertical" data={chartData} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-                <XAxis type="number" hide domain={[0, totalRequirements]} />
+                <XAxis type="number" hide domain={[0, total]} />
                 <YAxis type="category" dataKey="name" hide />
-                <Tooltip cursor={false} contentStyle={{ background: "#0f172a", border: "1px solid #334155" }} />
+                <Tooltip cursor={false} contentStyle={{ background: "#0d1526", border: "1px solid #26334d" }} />
                 <Bar dataKey="demonstrated" name="Demonstrated" stackId="a" fill="#10b981" />
                 <Bar dataKey="partial" name="Partial" stackId="a" fill="#f59e0b" />
                 <Bar dataKey="not_demonstrated" name="Not demonstrated" stackId="a" fill="#f87171" />
@@ -75,18 +84,9 @@ export default function ResultsPanel({ match }) {
             </ResponsiveContainer>
           </div>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-400">
-            <li className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
-              Demonstrated
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
-              Partial
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-sm bg-red-400" />
-              Not demonstrated
-            </li>
+            <li className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />Demonstrated</li>
+            <li className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />Partial</li>
+            <li className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-red-400" />Not demonstrated</li>
           </ul>
         </section>
       </div>
@@ -145,3 +145,4 @@ export default function ResultsPanel({ match }) {
     </div>
   );
 }
+
